@@ -1,0 +1,11 @@
+import {useEffect,useRef,useState} from 'react';
+import {createPortal} from 'react-dom';
+import {CaretDown,Check} from '@phosphor-icons/react';
+export function Dropdown({label,value,options,onChange,icon:Icon}){
+ const [open,setOpen]=useState(false),[pos,setPos]=useState({}),[cursor,setCursor]=useState(0),trigger=useRef(null),popup=useRef(null);
+ const selected=options.find(o=>o.value===value);
+ function show(){const r=trigger.current.getBoundingClientRect(),height=Math.min(options.length*34+16,360);setPos({left:Math.min(r.left,innerWidth-210),top:r.bottom+height+10<innerHeight?r.bottom+8:Math.max(10,r.top-height-8)});setCursor(Math.max(0,options.findIndex(o=>o.value===value)));setOpen(true);}
+ useEffect(()=>{if(!open)return;const dismiss=e=>{if(!trigger.current?.contains(e.target)&&!popup.current?.contains(e.target))setOpen(false);};window.addEventListener('pointerdown',dismiss);return()=>window.removeEventListener('pointerdown',dismiss);},[open]);
+ function key(e){if(['ArrowDown','ArrowUp','Escape','Enter',' '].includes(e.key)){e.preventDefault();e.stopPropagation();}if(e.key==='Escape')setOpen(false);else if(!open&&['Enter',' ','ArrowDown'].includes(e.key))show();else if(e.key==='ArrowDown')setCursor(n=>(n+1)%options.length);else if(e.key==='ArrowUp')setCursor(n=>(n+options.length-1)%options.length);else if(open&&(e.key==='Enter'||e.key===' ')){onChange(options[cursor].value);setOpen(false);}}
+ return <><button type="button" ref={trigger} className={`glass-select ${open?'is-open':''}`} aria-label={label} aria-haspopup="listbox" aria-expanded={open} onKeyDown={key} onClick={()=>open?setOpen(false):show()}>{Icon&&<Icon size={14} weight="light"/>}<span>{selected?.label||value}</span><CaretDown size={11}/></button>{open&&createPortal(<div data-ui ref={popup} role="listbox" aria-label={label} className="glass-menu glass" style={pos} onKeyDown={key}>{options.map((o,n)=><button type="button" role="option" aria-selected={o.value===value} key={o.value} className={n===cursor?'hovered':''} onPointerEnter={()=>setCursor(n)} onClick={()=>{onChange(o.value);setOpen(false);trigger.current?.focus();}}><span>{o.label}</span>{o.detail&&<small>{o.detail}</small>}{o.value===value&&<Check size={13}/>}</button>)}</div>,document.body)}</>;
+}
