@@ -1,8 +1,8 @@
 # 无界 · 无限画布
 
-**Wujie Infinite Canvas** 是连接 Codex 与本地素材的无限画布。把任务生成的图片、视频和 3D 模型放到同一块画布上，整理、预览和编辑。
+做游戏时，我常常要对着原画转一转模型，再把一小段动作来回看几遍。**无界** 把图片、视频和 3D 模型排在同一块画布上，还能直接接收 Codex 生成的素材。
 
-暗色玻璃界面 · 本地文件 · Codex MCP · Serpent 目录连接
+[查看画布实景](docs/canvas.webp) · 本地文件 · Codex MCP · Serpent 目录连接
 
 <img src="public/app-icon.png" width="128" alt="无界程序图标">
 
